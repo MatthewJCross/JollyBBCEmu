@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <PlatformTarget>x64</PlatformTarget>
+        <EnableWindowsTargeting>true</EnableWindowsTargeting>
+        <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+        <ApplicationIcon>Resources/App.ico</ApplicationIcon>
+        <Version>0.3.1</Version>
+        <Authors>Jolly Inc</Authors>
+        <Description>BBC Micro Model B emulator</Description>
+        <RootNamespace>JollyBBCEmu</RootNamespace>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <Resource Include="Resources/App.ico" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="NAudio" Version="3.3.0" />
+        <PackageReference Include="Vortice.Direct3D11" Version="3.8.1" />
+        <PackageReference Include="Vortice.DXGI" Version="3.8.1" />
+
+        <Reference Include="Jolly2DEngine">
+            <HintPath>Libraries\Jolly2DEngine.dll</HintPath>
+            <Private>true</Private>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="Libraries\Rendering\DirectX\Shaders\*.cso">
+            <Link>Rendering\DirectX\Shaders\%(Filename)%(Extension)</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <None Update="Games\*.ssd;Games\*.dsd" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="ROMs\**\*.rom;ROMs\**\*.ROM;ROMs\**\*.bin;ROMs\**\*.BIN" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>

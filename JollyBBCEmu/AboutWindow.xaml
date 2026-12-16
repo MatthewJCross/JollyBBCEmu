@@ -1,0 +1,49 @@
+<Window x:Class="JollyBBCEmu.AboutWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="About JollyBBCEmu" Width="600" SizeToContent="Height" WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Background="#10151C" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" Icon="Resources/App.ico">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="34" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Background="{StaticResource PanelBrush}">
+                <Button DockPanel.Dock="Right" Style="{StaticResource CloseButtonStyle}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Close_Click" ToolTip="Close"/>
+                <TextBlock Text="About" Margin="12,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            </DockPanel>
+
+            <StackPanel Grid.Row="1" Margin="24">
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="88"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Image Source="/Resources/App.ico" Width="72" Height="72" HorizontalAlignment="Left"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock FontSize="26" FontWeight="Bold" TextWrapping="Wrap">
+                            <Run Text="Jolly" Foreground="#60E6A0"/>
+                        <Run Text="BBC" Foreground="#73A7FF"/>
+                        <Run Text="Emu" Foreground="#FFD166"/>
+                        </TextBlock>
+                        <TextBlock x:Name="VersionText" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="BBC Micro Model B emulator. Uses the existing C64 NMOS 6502 CPU core, BBC hardware emulation and Jolly2DEngine rendering." TextWrapping="Wrap" Margin="0,0,0,16"/>
+                <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,0,0,12"/>
+                <TextBlock x:Name="FrameworkText" Margin="0,0,0,6"/>
+                <TextBlock x:Name="ArchitectureText" Margin="0,0,0,6"/>
+                <TextBlock Text="Rendering: Jolly2DEngine / DirectX (WPF fallback)" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <Border Grid.Row="2" Background="{StaticResource PanelBrush}" Padding="12">
+                <Button Content="Close" Width="100" Height="32" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
